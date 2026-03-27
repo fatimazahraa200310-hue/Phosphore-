@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفوسفور والديسفوسفوريميا - دليل الدراسة الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --blush: #FFD6C8;
+    --mint: #C8F0E0;
+    --lavender: #E8D8F8;
+    --sky: #C8E8FF;
+    --peach: #FFE0C8;
+    --sage: #D8ECD8;
+    --rose: #FFD0D8;
+    --yellow: #FFF0C0;
+    --teal: #C0E8E8;
+    --text-dark: #3A2E38;
+    --text-med: #5A4A58;
+    --accent1: #E07858;
+    --accent2: #7858C0;
+    --accent3: #389878;
+    --accent4: #5888C8;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘Cairo’, ‘Tajawal’, sans-serif;
+background: var(–cream);
+color: var(–text-dark);
+overflow-x: hidden;
+direction: rtl;
+}
+
+/* ========== ANIMATED BACKGROUND ========== */
+.bg-canvas {
+position: fixed;
+top: 0; left: 0;
+width: 100%; height: 100%;
+pointer-events: none;
+z-index: 0;
+overflow: hidden;
+}
+
+.float-symbol {
+position: absolute;
+font-size: clamp(1.5rem, 3vw, 3rem);
+opacity: 0.06;
+animation: floatAround linear infinite;
+font-weight: 900;
+color: var(–text-dark);
+}
+
+@keyframes floatAround {
+0% { transform: translate(0, 100vh) rotate(0deg); opacity: 0; }
+10% { opacity: 0.06; }
+90% { opacity: 0.06; }
+100% { transform: translate(0, -100px) rotate(360deg); opacity: 0; }
+}
+
+/* ========== LAYOUT ========== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+
+/* ========== HERO ========== */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction: column;
+text-align: center;
+padding: 4rem 2rem;
+position: relative;
+z-index: 1;
+}
+
+.hero-badge {
+background: linear-gradient(135deg, var(–lavender), var(–sky));
+border-radius: 50px;
+padding: 0.5rem 1.5rem;
+font-size: 0.85rem;
+font-weight: 600;
+color: var(–accent2);
+margin-bottom: 1.5rem;
+display: inline-block;
+border: 1.5px solid rgba(120,88,192,0.2);
+}
+
+.hero-title {
+font-size: clamp(2.5rem, 6vw, 5rem);
+font-weight: 900;
+line-height: 1.1;
+margin-bottom: 1rem;
+background: linear-gradient(135deg, var(–accent1) 0%, var(–accent2) 50%, var(–accent4) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+.hero-subtitle {
+font-size: 1.2rem;
+color: var(–text-med);
+margin-bottom: 2.5rem;
+max-width: 600px;
+}
+
+.hero-atoms {
+display: flex;
+gap: 1.5rem;
+justify-content: center;
+flex-wrap: wrap;
+margin-bottom: 3rem;
+}
+
+.atom-badge {
+background: white;
+border-radius: 20px;
+padding: 1rem 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.7rem;
+box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+font-size: 0.9rem;
+font-weight: 600;
+border: 2px solid transparent;
+transition: all 0.3s;
+cursor: pointer;
+}
+.atom-badge:hover { transform: translateY(-4px); border-color: var(–accent2); }
+.atom-num { font-size: 2rem; font-weight: 900; }
+
+.timer-widget {
+background: linear-gradient(135deg, var(–accent1), #F04070);
+color: white;
+border-radius: 20px;
+padding: 1.2rem 2.5rem;
+display: flex;
+align-items: center;
+gap: 1rem;
+font-size: 1.1rem;
+font-weight: 700;
+box-shadow: 0 8px 30px rgba(224,120,88,0.4);
+cursor: pointer;
+transition: all 0.3s;
+}
+.timer-widget:hover { transform: scale(1.03); }
+#timer-display { font-size: 1.4rem; font-family: monospace; background: rgba(255,255,255,0.2); padding: 0.2rem 0.8rem; border-radius: 10px; }
+
+/* ========== NAV ========== */
+.nav-sticky {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(255,248,240,0.92);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid rgba(0,0,0,0.06);
+padding: 0.8rem 0;
+}
+
+.nav-links {
+display: flex;
+gap: 0.5rem;
+overflow-x: auto;
+scrollbar-width: none;
+padding: 0.2rem 0;
+justify-content: center;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-link {
+background: white;
+border: none;
+border-radius: 25px;
+padding: 0.5rem 1.2rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+font-weight: 600;
+color: var(–text-med);
+cursor: pointer;
+white-space: nowrap;
+transition: all 0.25s;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.nav-link:hover, .nav-link.active {
+background: var(–accent2);
+color: white;
+transform: translateY(-1px);
+}
+
+/* ========== SECTIONS ========== */
+.section {
+padding: 5rem 0;
+position: relative;
+z-index: 1;
+}
+
+.section-header {
+text-align: center;
+margin-bottom: 3rem;
+}
+
+.section-tag {
+display: inline-block;
+padding: 0.3rem 1rem;
+border-radius: 20px;
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 1px;
+text-transform: uppercase;
+margin-bottom: 0.8rem;
+}
+
+.section-title {
+font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+font-weight: 900;
+line-height: 1.2;
+}
+
+.section-desc {
+color: var(–text-med);
+font-size: 1rem;
+margin-top: 0.5rem;
+}
+
+/* ========== SECTION 1: STRUCTURE ========== */
+#structure { background: linear-gradient(180deg, var(–cream) 0%, #FFF0F8 100%); }
+
+.structure-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 1.5rem;
+}
+
+.struct-card {
+background: white;
+border-radius: 20px;
+padding: 1.8rem;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+border-top: 4px solid transparent;
+transition: all 0.3s;
+cursor: pointer;
+position: relative;
+overflow: hidden;
+}
+.struct-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0; bottom: 0;
+opacity: 0;
+transition: opacity 0.3s;
+}
+.struct-card:hover { transform: translateY(-5px); }
+.struct-card:hover::before { opacity: 1; }
+
+.struct-card.color1 { border-top-color: var(–accent1); }
+.struct-card.color2 { border-top-color: var(–accent2); }
+.struct-card.color3 { border-top-color: var(–accent3); }
+.struct-card.color4 { border-top-color: var(–accent4); }
+.struct-card.color5 { border-top-color: #C070A0; }
+
+.struct-card-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+.struct-card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.struct-card-sub { font-size: 0.85rem; color: var(–text-med); margin-bottom: 0.8rem; }
+.struct-card-content { font-size: 0.9rem; line-height: 1.7; }
+
+.highlight-box {
+background: var(–yellow);
+border-radius: 12px;
+padding: 0.5rem 0.8rem;
+font-size: 0.85rem;
+font-weight: 600;
+color: #806000;
+margin-top: 0.7rem;
+display: inline-block;
+}
+
+/* Timeline for distribution */
+.timeline {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+position: relative;
+}
+.timeline::before {
+content: ‘’;
+position: absolute;
+right: 20px;
+top: 0; bottom: 0;
+width: 2px;
+background: linear-gradient(to bottom, var(–accent1), var(–accent2));
+}
+
+.timeline-item {
+display: flex;
+align-items: flex-start;
+gap: 1rem;
+padding-right: 3.5rem;
+position: relative;
+}
+
+.timeline-dot {
+position: absolute;
+right: 12px;
+width: 18px; height: 18px;
+border-radius: 50%;
+border: 3px solid white;
+box-shadow: 0 0 0 2px var(–accent1);
+background: var(–accent1);
+top: 0.3rem;
+flex-shrink: 0;
+}
+
+.timeline-content {
+background: white;
+border-radius: 12px;
+padding: 0.8rem 1rem;
+flex: 1;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+font-size: 0.88rem;
+}
+
+/* ========== SECTION 2: MIND MAP ========== */
+#mindmap { background: linear-gradient(180deg, #FFF0F8 0%, #F0F0FF 100%); }
+
+.mindmap-container {
+background: white;
+border-radius: 24px;
+padding: 2.5rem;
+box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+overflow-x: auto;
+}
+
+.mindmap-center {
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 2rem;
+}
+
+.mm-root {
+background: linear-gradient(135deg, var(–accent1), var(–accent2));
+color: white;
+border-radius: 20px;
+padding: 1.2rem 2.5rem;
+font-size: 1.3rem;
+font-weight: 900;
+text-align: center;
+box-shadow: 0 8px 30px rgba(120,88,192,0.4);
+}
+
+.mm-branches {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+}
+
+.mm-branch {
+border-radius: 16px;
+padding: 1.2rem;
+border: 2px solid transparent;
+transition: all 0.3s;
+}
+.mm-branch:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+.mm-branch-title {
+font-size: 0.95rem;
+font-weight: 800;
+margin-bottom: 0.8rem;
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.mm-leaf {
+font-size: 0.82rem;
+padding: 0.35rem 0.7rem;
+border-radius: 8px;
+margin: 0.3rem 0;
+background: rgba(255,255,255,0.7);
+display: flex;
+align-items: center;
+gap: 0.4rem;
+line-height: 1.5;
+}
+
+.mm-leaf::before { content: ‘◆’; font-size: 0.6rem; flex-shrink: 0; }
+
+.mm-b1 { background: linear-gradient(135deg, #FFE8D8, #FFF0E8); border-color: #FFD0B8; }
+.mm-b1 .mm-branch-title { color: var(–accent1); }
+.mm-b2 { background: linear-gradient(135deg, #E8D8F8, #F0E8FF); border-color: #D0B8F0; }
+.mm-b2 .mm-branch-title { color: var(–accent2); }
+.mm-b3 { background: linear-gradient(135deg, #D8F0E8, #E8FFF0); border-color: #B8E0C8; }
+.mm-b3 .mm-branch-title { color: var(–accent3); }
+.mm-b4 { background: linear-gradient(135deg, #D8E8F8, #E8F4FF); border-color: #B8D0F0; }
+.mm-b4 .mm-branch-title { color: var(–accent4); }
+.mm-b5 { background: linear-gradient(135deg, #F8D8E8, #FFE8F0); border-color: #F0B8D0; }
+.mm-b5 .mm-branch-title { color: #C04080; }
+.mm-b6 { background: linear-gradient(135deg, #F0F0D8, #FFFFF0); border-color: #E0E0B0; }
+.mm-b6 .mm-branch-title { color: #808000; }
+.mm-b7 { background: linear-gradient(135deg, #D8F0F0, #E8FFFF); border-color: #B0E0E0; }
+.mm-b7 .mm-branch-title { color: #208080; }
+.mm-b8 { background: linear-gradient(135deg, #F8E8D8, #FFF4E8); border-color: #F0D0B0; }
+.mm-b8 .mm-branch-title { color: #C06020; }
+
+/* ========== SECTION 3: FLASHCARDS ========== */
+#flashcards { background: linear-gradient(180deg, #F0F0FF 0%, #E8F8F0 100%); }
+
+.fc-controls {
+display: flex;
+justify-content: center;
+gap: 1rem;
+margin-bottom: 2rem;
+flex-wrap: wrap;
+}
+
+.fc-filter-btn {
+background: white;
+border: 2px solid transparent;
+border-radius: 20px;
+padding: 0.5rem 1.2rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.2s;
+color: var(–text-med);
+}
+.fc-filter-btn.active, .fc-filter-btn:hover {
+background: var(–accent3);
+color: white;
+border-color: var(–accent3);
+}
+
+.fc-progress {
+text-align: center;
+font-size: 0.9rem;
+color: var(–text-med);
+margin-bottom: 1.5rem;
+font-weight: 600;
+}
+
+.fc-deck {
+perspective: 1000px;
+max-width: 600px;
+margin: 0 auto 2rem;
+}
+
+.fc-card {
+width: 100%;
+min-height: 280px;
+position: relative;
+transform-style: preserve-3d;
+transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+cursor: pointer;
+}
+.fc-card.flipped { transform: rotateY(180deg); }
+
+.fc-face {
+position: absolute;
+top: 0; left: 0; right: 0;
+min-height: 280px;
+backface-visibility: hidden;
+border-radius: 24px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2rem;
+text-align: center;
+box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+
+.fc-front {
+background: linear-gradient(135deg, white, #F8F0FF);
+border: 3px solid var(–lavender);
+}
+
+.fc-back {
+background: linear-gradient(135deg, #F0FFF8, white);
+border: 3px solid var(–mint);
+transform: rotateY(180deg);
+}
+
+.fc-emoji { font-size: 3rem; margin-bottom: 1rem; }
+.fc-category { font-size: 0.75rem; font-weight: 700; color: var(–accent2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.fc-question { font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: var(–text-dark); }
+.fc-hint { font-size: 0.8rem; color: var(–text-med); margin-top: 0.8rem; }
+.fc-answer-main { font-size: 1rem; font-weight: 700; color: var(–accent3); line-height: 1.6; }
+.fc-answer-detail { font-size: 0.85rem; color: var(–text-med); margin-top: 0.6rem; line-height: 1.6; }
+.fc-arabic-tip {
+background: var(–yellow);
+border-radius: 10px;
+padding: 0.4rem 0.8rem;
+font-size: 0.82rem;
+color: #806000;
+margin-top: 0.6rem;
+font-weight: 600;
+}
+
+.fc-tap-hint {
+text-align: center;
+font-size: 0.8rem;
+color: var(–text-med);
+margin-top: 0.8rem;
+}
+
+.fc-nav {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+
+.fc-btn {
+background: white;
+border: 2px solid var(–lavender);
+border-radius: 50%;
+width: 48px; height: 48px;
+font-size: 1.2rem;
+cursor: pointer;
+transition: all 0.2s;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.fc-btn:hover { background: var(–accent2); border-color: var(–accent2); color: white; transform: scale(1.1); }
+
+.fc-counter { font-size: 0.95rem; font-weight: 700; color: var(–text-med); }
+
+.fc-rating {
+display: flex;
+justify-content: center;
+gap: 1rem;
+margin-top: 1rem;
+}
+.fc-rate-btn {
+border: none;
+border-radius: 12px;
+padding: 0.5rem 1.2rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.82rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s;
+}
+.fc-rate-easy { background: var(–mint); color: var(–accent3); }
+.fc-rate-hard { background: var(–rose); color: #C03050; }
+.fc-rate-easy:hover { background: var(–accent3); color: white; }
+.fc-rate-hard:hover { background: #C03050; color: white; }
+
+/* ========== SECTION 4: MNEMONIC ========== */
+#mnemonic { background: linear-gradient(180deg, #E8F8F0 0%, #FFF0E8 100%); }
+
+.mnemonic-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 1.5rem;
+}
+
+.mnemonic-card {
+background: white;
+border-radius: 20px;
+overflow: hidden;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+transition: all 0.3s;
+}
+.mnemonic-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+
+.mnemonic-header {
+padding: 1.2rem 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+}
+
+.mnemonic-icon-wrap {
+width: 50px; height: 50px;
+border-radius: 14px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+flex-shrink: 0;
+}
+
+.mnemonic-concept { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.7; }
+.mnemonic-title { font-size: 1rem; font-weight: 800; margin-top: 0.1rem; }
+
+.mnemonic-body {
+padding: 0 1.5rem 1.5rem;
+border-top: 1px solid rgba(0,0,0,0.05);
+margin-top: 0;
+}
+
+.analogy-section {
+display: flex;
+gap: 0.8rem;
+align-items: flex-start;
+margin-top: 1rem;
+}
+
+.analogy-emoji { font-size: 2rem; flex-shrink: 0; }
+
+.analogy-text { font-size: 0.9rem; line-height: 1.6; }
+.analogy-text strong { color: var(–accent1); }
+
+.arabic-label {
+display: inline-block;
+background: var(–lavender);
+color: var(–accent2);
+border-radius: 8px;
+padding: 0.2rem 0.6rem;
+font-size: 0.78rem;
+font-weight: 700;
+margin: 0.5rem 0 0.2rem;
+}
+
+.analogy-original {
+background: var(–mint);
+border-radius: 10px;
+padding: 0.6rem 0.8rem;
+font-size: 0.82rem;
+color: var(–accent3);
+font-weight: 600;
+margin-top: 0.5rem;
+}
+
+/* ========== SECTION 5: REVIEW DOC ========== */
+#review { background: linear-gradient(180deg, #FFF0E8 0%, var(–cream) 100%); }
+
+.review-container {
+background: white;
+border-radius: 24px;
+box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+overflow: hidden;
+}
+
+.review-tabs {
+display: flex;
+overflow-x: auto;
+background: var(–cream);
+border-bottom: 2px solid rgba(0,0,0,0.06);
+scrollbar-width: none;
+}
+.review-tabs::-webkit-scrollbar { display: none; }
+
+.review-tab {
+padding: 1rem 1.5rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+white-space: nowrap;
+border: none;
+background: none;
+color: var(–text-med);
+border-bottom: 3px solid transparent;
+transition: all 0.25s;
+margin-bottom: -2px;
+}
+.review-tab.active { color: var(–accent2); border-bottom-color: var(–accent2); background: white; }
+
+.review-panel { display: none; padding: 2rem; }
+.review-panel.active { display: block; }
+
+.review-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.88rem;
+margin-bottom: 1.5rem;
+}
+.review-table th {
+background: var(–lavender);
+color: var(–accent2);
+font-weight: 800;
+padding: 0.8rem 1rem;
+text-align: right;
+}
+.review-table td {
+padding: 0.7rem 1rem;
+border-bottom: 1px solid rgba(0,0,0,0.05);
+line-height: 1.6;
+}
+.review-table tr:hover td { background: #FAFAFA; }
+
+.alert-box {
+border-radius: 12px;
+padding: 1rem 1.2rem;
+margin-bottom: 1rem;
+font-size: 0.88rem;
+line-height: 1.7;
+display: flex;
+gap: 0.8rem;
+align-items: flex-start;
+}
+.alert-icon { font-size: 1.3rem; flex-shrink: 0; }
+.alert-danger { background: var(–rose); border-right: 4px solid #C03050; }
+.alert-info { background: var(–sky); border-right: 4px solid var(–accent4); }
+.alert-success { background: var(–mint); border-right: 4px solid var(–accent3); }
+.alert-warning { background: var(–yellow); border-right: 4px solid #C08000; }
+
+.review-list-item {
+display: flex;
+align-items: flex-start;
+gap: 0.6rem;
+padding: 0.5rem 0;
+font-size: 0.88rem;
+border-bottom: 1px solid rgba(0,0,0,0.04);
+line-height: 1.6;
+}
+.review-list-item:last-child { border-bottom: none; }
+.rl-icon { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: white; margin-top: 0.15rem; }
+
+.subsection-title {
+font-size: 1rem;
+font-weight: 800;
+color: var(–accent2);
+margin: 1.2rem 0 0.6rem;
+padding-right: 0.8rem;
+border-right: 3px solid var(–accent2);
+}
+
+.key-value { font-weight: 700; color: var(–accent1); }
+
+/* ========== STICKY NOTES ========== */
+.sticky-zone {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+z-index: 200;
+pointer-events: none;
+}
+
+.sticky-btn {
+position: fixed;
+bottom: 2rem;
+left: 2rem;
+background: linear-gradient(135deg, #FFD700, #FFA500);
+color: white;
+border: none;
+border-radius: 50%;
+width: 56px; height: 56px;
+font-size: 1.5rem;
+cursor: pointer;
+box-shadow: 0 8px 24px rgba(255,165,0,0.5);
+z-index: 300;
+transition: all 0.3s;
+pointer-events: all;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.sticky-btn:hover { transform: scale(1.1) rotate(15deg); }
+
+.sticky-panel {
+position: fixed;
+bottom: 5rem;
+left: 1rem;
+width: 320px;
+max-height: 60vh;
+overflow-y: auto;
+background: white;
+border-radius: 20px;
+padding: 1.2rem;
+box-shadow: 0 12px 50px rgba(0,0,0,0.2);
+z-index: 299;
+display: none;
+pointer-events: all;
+scrollbar-width: thin;
+}
+.sticky-panel.open { display: block; }
+
+.sticky-panel-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 1rem;
+}
+.sticky-panel-title { font-weight: 800; font-size: 0.95rem; }
+.sticky-close-btn { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(–text-med); }
+
+.sticky-input-area {
+width: 100%;
+min-height: 80px;
+border: 2px solid var(–lavender);
+border-radius: 12px;
+padding: 0.7rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+resize: none;
+outline: none;
+margin-bottom: 0.5rem;
+direction: rtl;
+transition: border-color 0.2s;
+}
+.sticky-input-area:focus { border-color: var(–accent2); }
+
+.sticky-color-pick {
+display: flex;
+gap: 0.4rem;
+margin-bottom: 0.6rem;
+}
+.sticky-color-dot {
+width: 22px; height: 22px;
+border-radius: 50%;
+cursor: pointer;
+border: 2px solid transparent;
+transition: all 0.2s;
+}
+.sticky-color-dot:hover, .sticky-color-dot.selected { border-color: var(–text-dark); transform: scale(1.2); }
+
+.sticky-add-btn {
+background: var(–accent2);
+color: white;
+border: none;
+border-radius: 12px;
+padding: 0.5rem 1.2rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.85rem;
+font-weight: 700;
+cursor: pointer;
+width: 100%;
+transition: all 0.2s;
+}
+.sticky-add-btn:hover { background: #5040A0; }
+
+.sticky-notes-list {
+margin-top: 0.8rem;
+display: flex;
+flex-direction: column;
+gap: 0.6rem;
+}
+
+.sticky-note {
+border-radius: 10px;
+padding: 0.7rem 0.8rem;
+font-size: 0.82rem;
+line-height: 1.6;
+position: relative;
+white-space: pre-wrap;
+word-break: break-word;
+}
+.sticky-note-del {
+position: absolute;
+top: 0.3rem;
+left: 0.3rem;
+background: none;
+border: none;
+font-size: 0.8rem;
+cursor: pointer;
+opacity: 0.4;
+transition: opacity 0.2s;
+}
+.sticky-note-del:hover { opacity: 1; }
+.sticky-note-section { font-size: 0.72rem; font-weight: 700; opacity: 0.6; margin-bottom: 0.2rem; }
+
+/* Floating stickies on page */
+.page-sticky {
+position: fixed;
+width: 160px;
+border-radius: 4px;
+padding: 0.7rem 0.8rem;
+font-size: 0.78rem;
+line-height: 1.6;
+z-index: 150;
+cursor: move;
+box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+animation: stickyDrop 0.4s ease;
+user-select: none;
+word-break: break-word;
+}
+@keyframes stickyDrop { from { opacity: 0; transform: translateY(-20px) rotate(-5deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+
+.page-sticky-del {
+position: absolute;
+top: 2px; right: 4px;
+background: none;
+border: none;
+font-size: 0.7rem;
+cursor: pointer;
+opacity: 0.4;
+transition: opacity 0.2s;
+}
+.page-sticky-del:hover { opacity: 1; }
+
+/* ========== HORMONE TABLE ========== */
+.hormone-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+margin-top: 1rem;
+}
+
+.hormone-card {
+border-radius: 16px;
+padding: 1.2rem;
+text-align: center;
+transition: all 0.3s;
+}
+.hormone-card:hover { transform: translateY(-3px); }
+
+.hormone-card h4 { font-size: 1rem; font-weight: 800; margin-bottom: 0.8rem; }
+
+.hormone-row {
+display: flex;
+justify-content: space-between;
+font-size: 0.8rem;
+padding: 0.3rem 0;
+border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.hormone-row:last-child { border-bottom: none; }
+.up { color: #007040; font-weight: 700; }
+.down { color: #C03050; font-weight: 700; }
+.neutral { color: var(–text-med); font-weight: 600; }
+
+/* Normal values display */
+.normal-values {
+display: flex;
+flex-wrap: wrap;
+gap: 1rem;
+margin-bottom: 1.5rem;
+}
+.nv-badge {
+background: linear-gradient(135deg, var(–mint), var(–sky));
+border-radius: 14px;
+padding: 0.8rem 1.2rem;
+font-size: 0.88rem;
+font-weight: 700;
+text-align: center;
+min-width: 160px;
+}
+.nv-badge .nv-label { font-size: 0.72rem; opacity: 0.7; margin-bottom: 0.2rem; }
+.nv-badge .nv-val { font-size: 1.1rem; color: var(–accent3); }
+
+/* ========== QUICK QUIZ ========== */
+#quiz { background: linear-gradient(180deg, var(–cream) 0%, #F0E8FF 100%); }
+
+.quiz-card {
+background: white;
+border-radius: 20px;
+padding: 2rem;
+box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+max-width: 650px;
+margin: 0 auto;
+}
+
+.quiz-q-num {
+font-size: 0.78rem;
+font-weight: 700;
+color: var(–accent2);
+text-transform: uppercase;
+letter-spacing: 1px;
+margin-bottom: 0.5rem;
+}
+
+.quiz-question {
+font-size: 1.05rem;
+font-weight: 700;
+line-height: 1.6;
+margin-bottom: 1.5rem;
+}
+
+.quiz-options {
+display: flex;
+flex-direction: column;
+gap: 0.7rem;
+margin-bottom: 1.5rem;
+}
+
+.quiz-option {
+background: var(–cream);
+border: 2px solid transparent;
+border-radius: 12px;
+padding: 0.8rem 1.2rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+text-align: right;
+transition: all 0.2s;
+color: var(–text-dark);
+}
+.quiz-option:hover { border-color: var(–accent2); background: var(–lavender); }
+.quiz-option.correct { background: var(–mint); border-color: var(–accent3); color: var(–accent3); }
+.quiz-option.wrong { background: var(–rose); border-color: #C03050; color: #C03050; }
+
+.quiz-feedback {
+border-radius: 12px;
+padding: 0.8rem 1rem;
+font-size: 0.88rem;
+font-weight: 600;
+display: none;
+margin-bottom: 1rem;
+line-height: 1.6;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.success { background: var(–mint); color: var(–accent3); }
+.quiz-feedback.fail { background: var(–rose); color: #C03050; }
+
+.quiz-next-btn {
+background: linear-gradient(135deg, var(–accent2), var(–accent4));
+color: white;
+border: none;
+border-radius: 14px;
+padding: 0.7rem 1.8rem;
+font-family: ‘Cairo’, sans-serif;
+font-size: 0.9rem;
+font-weight: 700;
+cursor: pointer;
+transition: all 0.2s;
+display: none;
+}
+.quiz-next-btn.show { display: inline-block; }
+.quiz-next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(120,88,192,0.4); }
+
+.quiz-score {
+text-align: center;
+padding: 2rem;
+display: none;
+}
+.quiz-score.show { display: block; }
+.quiz-score-num { font-size: 3rem; font-weight: 900; background: linear-gradient(135deg, var(–accent1), var(–accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+.hormone-grid { grid-template-columns: 1fr; }
+.atom-badge { padding: 0.7rem 1rem; }
+.mm-branches { grid-template-columns: 1fr; }
+.sticky-panel { width: calc(100vw - 2rem); left: 1rem; }
+.hero-title { font-size: 2.2rem; }
+}
+
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-in {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+
+</head>
+<body>
+
+<!-- ========== ANIMATED BACKGROUND ========== -->
+
+<div class="bg-canvas" id="bgCanvas"></div>
+
+<!-- ========== HERO ========== -->
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">⏱️ دراسة ذكية · 30 دقيقة</div>
+    <h1 class="hero-title">الديسفوسفوريميا<br>Les Dysphosphorémies</h1>
+    <p class="hero-subtitle">دليل الدراسة الكامل — خريطة ذهنية · فلاش كارد · ترميز · مراجعة</p>
+
+```
+<div class="hero-atoms">
+  <div class="atom-badge">
+    <div style="background: linear-gradient(135deg, #E07858, #C05030); color:white; border-radius: 10px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; flex-direction:column; font-size:0.7rem; line-height:1.1; font-weight:900;">
+      <span style="font-size:1.1rem;">P</span>
+      <span>15</span>
+    </div>
+    <span>الفوسفور</span>
+  </div>
+  <div class="atom-badge">🦴 600–800g في الجسم</div>
+  <div class="atom-badge">💧 1% فقط خارج الخلايا</div>
+  <div class="atom-badge">⚠️ شائعة في الإنعاش</div>
+</div>
+
+<div class="timer-widget" id="timerWidget" onclick="toggleTimer()">
+  <span>⏱️ مؤقت الدراسة</span>
+  <div id="timer-display">30:00</div>
+  <span id="timer-state">▶</span>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ========== NAV ========== -->
+
+<nav class="nav-sticky">
+  <div class="container">
+    <div class="nav-links">
+      <button class="nav-link" onclick="scrollToSection('structure')">🏗️ هيكل الدرس</button>
+      <button class="nav-link" onclick="scrollToSection('mindmap')">🧠 الخريطة الذهنية</button>
+      <button class="nav-link" onclick="scrollToSection('flashcards')">🃏 فلاش كارد</button>
+      <button class="nav-link" onclick="scrollToSection('mnemonic')">🔑 الترميز</button>
+      <button class="nav-link" onclick="scrollToSection('review')">📋 مراجعة الامتحان</button>
+      <button class="nav-link" onclick="scrollToSection('quiz')">❓ اختبر نفسك</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================================================
+     SECTION 1: STRUCTURE
+====================================================== -->
+
+<section class="section" id="structure">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--blush); color:var(--accent1);">📚 الجزء الأول</div>
+      <h2 class="section-title">هيكل الدرس</h2>
+      <p class="section-desc">قسّم الدرس إلى 5 محاور كبرى — تتبّع الترتيب لفهم أعمق</p>
+    </div>
+
+```
+<div class="structure-grid">
+  <!-- Card 1 -->
+  <div class="struct-card color1 fade-in">
+    <div class="struct-card-icon">🧪</div>
+    <div class="struct-card-title">1. مقدمة وتعريفات</div>
+    <div class="struct-card-sub">الفوسفور في الجسم</div>
+    <div class="struct-card-content">
+      الفوسفور منتشر في كل مكان بالجسم، لكن تركيزه في البلازما لا يعكس الكميات الحقيقية. يوجد 85% منه في العظام، 14% داخل الخلايا، وأقل من 1% خارجها.
+      <div class="highlight-box">📌 الطبيعي: 30–45 mg/L أو 0.77–1.45 mmol/L صيامًا</div>
+    </div>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="struct-card color2 fade-in">
+    <div class="struct-card-icon">⚙️</div>
+    <div class="struct-card-title">2. تنظيم الفوسفور</div>
+    <div class="struct-card-sub">3 مواقع تنظيم · 3 هرمونات</div>
+    <div class="struct-card-content">
+      <strong>3 مواقع:</strong> الأمعاء · العظام · الكلى<br><br>
+      <strong>3 هرمونات رئيسية:</strong><br>
+      • PTH: ترفع Ca²⁺ وتخفض Pi<br>
+      • الكالسيتونين: تخفض كليهما<br>
+      • Vit D3 (Calcitriol): ترفع كليهما
+      <div class="highlight-box">🔑 الكلية هي الموقع الرئيسي للتنظيم</div>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="struct-card color3 fade-in">
+    <div class="struct-card-icon">📉</div>
+    <div class="struct-card-title">3. نقص الفوسفور</div>
+    <div class="struct-card-sub">Hypophosphorémie</div>
+    <div class="struct-card-content">
+      3 آليات رئيسية:
+      <div class="timeline" style="margin-top:0.7rem;">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent1); box-shadow: 0 0 0 2px var(--accent1);"></div>
+          <div class="timeline-content"><strong>انتقال داخل الخلايا</strong> — الأكثر شيوعًا في الإنعاش</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent2); box-shadow: 0 0 0 2px var(--accent2);"></div>
+          <div class="timeline-content"><strong>نقص الامتصاص المعوي</strong> — سوء التغذية، مضادات الحموضة</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent3); box-shadow: 0 0 0 2px var(--accent3);"></div>
+          <div class="timeline-content"><strong>زيادة الإفراز البولي</strong> — HPT، نقص Vit D، متلازمة فانكوني</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4 -->
+  <div class="struct-card color4 fade-in">
+    <div class="struct-card-icon">📈</div>
+    <div class="struct-card-title">4. ارتفاع الفوسفور</div>
+    <div class="struct-card-sub">Hyperphosphorémie</div>
+    <div class="struct-card-content">
+      <strong>الأسباب الرئيسية:</strong><br>
+      • القصور الكلوي المزمن (الأكثر شيوعًا — عند GFR &lt; 20 ml/min)<br>
+      • نقص الدريقات (Hypoparathyroïdie)<br>
+      • زيادة الحمل: تحلل الورم، رابدوميوليزيس<br>
+      <div class="highlight-box">⚠️ النتيجة: تكلسات في الأعضاء</div>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+  <div class="struct-card color5 fade-in">
+    <div class="struct-card-icon">🏥</div>
+    <div class="struct-card-title">5. الأهمية السريرية</div>
+    <div class="struct-card-sub">التأثيرات والاستقصاء</div>
+    <div class="struct-card-content">
+      <strong>نقص الفوسفور يسبب:</strong> ضعف عضلي، خلل قلبي، فشل تنفسي، تحلل دم<br><br>
+      <strong>الاستقصاء:</strong> فوسفاتيميا · كالسيميا · PTH · Vit D · فوسفاتيريا 24h
+      <div class="highlight-box">💡 شائع جداً في غرف الإنعاش — لا يُهمل!</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 2: MIND MAP
+====================================================== -->
+
+<section class="section" id="mindmap">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--lavender); color:var(--accent2);">🧠 الجزء الثاني</div>
+      <h2 class="section-title">الخريطة الذهنية الكاملة</h2>
+      <p class="section-desc">جميع تفاصيل الدرس في خريطة واحدة</p>
+    </div>
+
+```
+<div class="mindmap-container fade-in">
+  <div class="mindmap-center">
+    <div class="mm-root">
+      ⚛️ الفوسفور — Phosphore (P)<br>
+      <small style="font-size:0.75rem; opacity:0.85;">العنصر رقم 15 · 600–800g في الجسم</small>
+    </div>
+  </div>
+
+  <div class="mm-branches">
+    <!-- Branch 1: Distribution -->
+    <div class="mm-branch mm-b1">
+      <div class="mm-branch-title">🦴 التوزيع في الجسم</div>
+      <div class="mm-leaf"><strong>85%</strong> في العظام — هيدروكسي أباتيت</div>
+      <div class="mm-leaf"><strong>14%</strong> داخل الخلايا — نسيج رخو</div>
+      <div class="mm-leaf"><strong>1%</strong> خارج الخلايا — البلازما</div>
+      <div class="mm-leaf">شكل عضوي: فوسفوليبيدات، أحماض نووية</div>
+      <div class="mm-leaf">شكل غير عضوي: Ca-Pi, Mg-Pi, أرثوفوسفات</div>
+    </div>
+
+    <!-- Branch 2: Regulation sites -->
+    <div class="mm-branch mm-b2">
+      <div class="mm-branch-title">⚙️ 3 مواقع التنظيم</div>
+      <div class="mm-leaf"><strong>الأمعاء:</strong> امتصاص 60–65% — جيجينوم + إيليون</div>
+      <div class="mm-leaf">ناقل نشط Na/Pi نوع 2B</div>
+      <div class="mm-leaf"><strong>الكلية:</strong> الموقع الرئيسي — أنبوب قريب</div>
+      <div class="mm-leaf">60% أنبوب ملتوي، 15% مستقيم، 15% بعيد</div>
+      <div class="mm-leaf"><strong>العظام:</strong> إعادة تشكيل — بانيات + هادمات</div>
+    </div>
+
+    <!-- Branch 3: Hormones -->
+    <div class="mm-branch mm-b3">
+      <div class="mm-branch-title">💊 3 هرمونات رئيسية</div>
+      <div class="mm-leaf"><strong>PTH:</strong> ↑Ca ↓Pi (كلى) — مُنشِّط HPT</div>
+      <div class="mm-leaf"><strong>Calcitonine:</strong> ↓Ca ↓Pi — مصدرها الغدة الدرقية</div>
+      <div class="mm-leaf"><strong>Vit D3 (Calcitriol):</strong> ↑Ca ↑Pi — تمعدن عظمي</div>
+      <div class="mm-leaf">FGF23 (Phosphatonine): يمنع إعادة امتصاص Pi</div>
+    </div>
+
+    <!-- Branch 4: Hypo causes -->
+    <div class="mm-branch mm-b4">
+      <div class="mm-branch-title">📉 أسباب نقص الفوسفور</div>
+      <div class="mm-leaf"><strong>انتقال خلوي:</strong> قلاء تنفسي، حمض الكيتون، إعادة التغذية</div>
+      <div class="mm-leaf"><strong>نقص معوي:</strong> سوء امتصاص، أدوية مضادات الحموضة</div>
+      <div class="mm-leaf"><strong>فقد بولي:</strong> HPT أولي، نقص Vit D</div>
+      <div class="mm-leaf">متلازمة فانكوني، مدرات بول</div>
+      <div class="mm-leaf">كحولية مزمنة، سبسيس</div>
+    </div>
+
+    <!-- Branch 5: Hypo symptoms -->
+    <div class="mm-branch mm-b5">
+      <div class="mm-branch-title">⚠️ أعراض نقص الفوسفور</div>
+      <div class="mm-leaf"><strong>عصبي:</strong> تنمل، ارتعاش، تشنجات، غيبوبة</div>
+      <div class="mm-leaf"><strong>عضلي:</strong> ضعف شامل، شلل تنفسي</div>
+      <div class="mm-leaf"><strong>قلبي:</strong> خلل انقباضي عضلة القلب</div>
+      <div class="mm-leaf"><strong>عظمي:</strong> لين عظام (Ostéomalacie)</div>
+      <div class="mm-leaf"><strong>كلوي:</strong> حماض، ↓إفراز حمضي</div>
+      <div class="mm-leaf"><strong>دم:</strong> فقر دم انحلالي</div>
+    </div>
+
+    <!-- Branch 6: Refeeding -->
+    <div class="mm-branch mm-b6">
+      <div class="mm-branch-title">🍽️ متلازمة إعادة التغذية</div>
+      <div class="mm-leaf">تظهر في 4 أيام من استئناف التغذية</div>
+      <div class="mm-leaf">شيوع: 2–3% مستشفى، 6–80% إنعاش</div>
+      <div class="mm-leaf">مخاطر: قلاء، سوء تغذية، كحولية، صوم</div>
+      <div class="mm-leaf">الأنسولين → دخول Pi إلى الخلايا</div>
+      <div class="mm-leaf">نتائج: غيبوبة، تشنجات، وفاة</div>
+    </div>
+
+    <!-- Branch 7: Hyperphosphoremia -->
+    <div class="mm-branch mm-b7">
+      <div class="mm-branch-title">📈 ارتفاع الفوسفور</div>
+      <div class="mm-leaf"><strong>↓ تصفية كلوية</strong> — GFR &lt; 20 ml/min (QRC)</div>
+      <div class="mm-leaf"><strong>↑ إعادة امتصاص</strong> — نقص الدريقات</div>
+      <div class="mm-leaf"><strong>↑ حمل خارجي</strong> — حليب زائد، Vit D</div>
+      <div class="mm-leaf"><strong>↑ حمل داخلي</strong> — تحلل ورم، انحلال دم</div>
+      <div class="mm-leaf">النتيجة: تكلسات كلوية، وعائية، مفصلية</div>
+    </div>
+
+    <!-- Branch 8: Investigation -->
+    <div class="mm-branch mm-b8">
+      <div class="mm-branch-title">🔬 الاستقصاء التشخيصي</div>
+      <div class="mm-leaf">فوسفور دم + كالسيوم + بروتينات</div>
+      <div class="mm-leaf">كرياتينين دم وبول</div>
+      <div class="mm-leaf">فوسفاتيريا 24h (FE-Pi)</div>
+      <div class="mm-leaf">PTH + Vit D (25OH و 1,25OH₂)</div>
+      <div class="mm-leaf">تخطيط قلب ECG</div>
+      <div class="mm-leaf">أشعة عظام + قياس كثافة</div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 3: FLASHCARDS
+====================================================== -->
+
+<section class="section" id="flashcards">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--mint); color:var(--accent3);">🃏 الجزء الثالث</div>
+      <h2 class="section-title">فلاش كارد ذكي</h2>
+      <p class="section-desc">انقر على البطاقة لعرض الإجابة · قيّم نفسك بعد كل بطاقة</p>
+    </div>
+
+```
+<div class="fc-controls fade-in">
+  <button class="fc-filter-btn active" onclick="filterCards('all', this)">الكل</button>
+  <button class="fc-filter-btn" onclick="filterCards('تشريح', this)">📐 التوزيع</button>
+  <button class="fc-filter-btn" onclick="filterCards('هرمون', this)">💊 الهرمونات</button>
+  <button class="fc-filter-btn" onclick="filterCards('نقص', this)">📉 نقص</button>
+  <button class="fc-filter-btn" onclick="filterCards('ارتفاع', this)">📈 ارتفاع</button>
+  <button class="fc-filter-btn" onclick="filterCards('hard', this)">🔥 صعبة فقط</button>
+</div>
+
+<div class="fc-progress fade-in" id="fcProgress">البطاقة 1 من 14</div>
+
+<div class="fc-deck fade-in">
+  <div class="fc-card" id="fcCard" onclick="flipCard()">
+    <div class="fc-face fc-front" id="fcFront"></div>
+    <div class="fc-face fc-back" id="fcBack"></div>
+  </div>
+</div>
+
+<div class="fc-tap-hint">👆 انقر على البطاقة لرؤية الإجابة</div>
+
+<div class="fc-nav fade-in">
+  <button class="fc-btn" onclick="prevCard()">→</button>
+  <div class="fc-counter" id="fcCounter">1 / 14</div>
+  <button class="fc-btn" onclick="nextCard()">←</button>
+</div>
+
+<div class="fc-rating fade-in">
+  <button class="fc-rate-btn fc-rate-easy" onclick="rateCard('easy')">✅ فاهم تمامًا</button>
+  <button class="fc-rate-btn fc-rate-hard" onclick="rateCard('hard')">🔁 أحتاج مراجعة</button>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 4: MNEMONIC
+====================================================== -->
+
+<section class="section" id="mnemonic">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--peach); color:#C06020;">🔑 الجزء الرابع</div>
+      <h2 class="section-title">الترميز والتذكر الذكي</h2>
+      <p class="section-desc">نربط المفاهيم الصعبة بأشياء من حياتنا اليومية</p>
+    </div>
+
+```
+<div class="mnemonic-grid">
+
+  <!-- PTH -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--blush);">
+      <div class="mnemonic-icon-wrap" style="background:var(--accent1);">💪</div>
+      <div>
+        <div class="mnemonic-concept" style="color:var(--accent1);">هرمون PTH</div>
+        <div class="mnemonic-title">باراثيرمون = "الحارس"</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🚨</div>
+        <div class="analogy-text">
+          تخيّل <strong>حارس الأمن في المتجر</strong>: عندما ينخفض الكالسيوم يُطلق إنذارًا ويطلب المزيد من العظام، ويطرد الفوسفور من الكلية.
+        </div>
+      </div>
+      <div class="arabic-label">📌 القاعدة بالعربي</div>
+      <div class="analogy-original">↑ Ca (يحافظ عليه) + ↓ Pi (يُخرجه) = حارس يُدخل الكالسيوم ويُخرج الفوسفور</div>
+      <div class="analogy-section" style="margin-top:0.5rem;">
+        <div class="analogy-emoji">🧊</div>
+        <div class="analogy-text"><strong>ترميز الحروف:</strong> PTH = "Put The Hand" يضع يده على الكالسيوم ويرمي الفوسفور</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calcitonin -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--lavender);">
+      <div class="mnemonic-icon-wrap" style="background:var(--accent2);">🧊</div>
+      <div>
+        <div class="mnemonic-concept" style="color:var(--accent2);">الكالسيتونين</div>
+        <div class="mnemonic-title">كالسيتونين = "المثبط"</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🛑</div>
+        <div class="analogy-text">
+          تخيّل <strong>جهاز التبريد في المتجر</strong>: يُبرد ويُهدّئ كل شيء. الكالسيتونين يُخفض كل من الكالسيوم والفوسفور.
+        </div>
+      </div>
+      <div class="arabic-label">📌 القاعدة بالعربي</div>
+      <div class="analogy-original">عند ارتفاع Ca → يُفرز الكالسيتونين → يُخفض Ca و Pi معًا</div>
+      <div class="analogy-section" style="margin-top:0.5rem;">
+        <div class="analogy-emoji">❄️</div>
+        <div class="analogy-text"><strong>ترميز:</strong> كالسيتونين = "كالسي + STOP" يوقف الكالسيوم والفوسفور</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vitamin D -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--mint);">
+      <div class="mnemonic-icon-wrap" style="background:var(--accent3);">☀️</div>
+      <div>
+        <div class="mnemonic-concept" style="color:var(--accent3);">فيتامين D3</div>
+        <div class="mnemonic-title">فيتامين D = "المغذّي"</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🌻</div>
+        <div class="analogy-text">
+          تخيّل <strong>الشمس والأسمدة للنبات</strong>: تُنشط النمو وتُقوّي الهيكل. فيتامين D يرفع Ca و Pi ويُعزز تمعدن العظام.
+        </div>
+      </div>
+      <div class="arabic-label">📌 القاعدة بالعربي</div>
+      <div class="analogy-original">↑ Ca و ↑ Pi في المعى + ↑ تمعدن العظام = سماد العظام</div>
+    </div>
+  </div>
+
+  <!-- Refeeding Syndrome -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--sky);">
+      <div class="mnemonic-icon-wrap" style="background:var(--accent4);">🍽️</div>
+      <div>
+        <div class="mnemonic-concept" style="color:var(--accent4);">متلازمة إعادة التغذية</div>
+        <div class="mnemonic-title">Syndrome de Renutrition</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🏃</div>
+        <div class="analogy-text">
+          تخيّل <strong>شخص صائم أسبوعًا ثم أكل وجبة كبيرة جدًا</strong>: جسمه يصطدم! الأنسولين يرتفع فجأة ويسحب الفوسفور إلى الخلايا = هبوط حاد.
+        </div>
+      </div>
+      <div class="arabic-label">📌 ترميز الأرقام بالعربي</div>
+      <div class="analogy-original">4 أيام بعد التغذية · 2-3% مستشفى · 80% إنعاش</div>
+      <div class="analogy-section" style="margin-top:0.5rem;">
+        <div class="analogy-emoji">🔋</div>
+        <div class="analogy-text"><strong>المخاطر:</strong> <strong>K</strong>alium + <strong>P</strong>hosphore + <strong>M</strong>agnesium = KPM = "كل الكهارل تهبط"</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fanconi Syndrome -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--rose);">
+      <div class="mnemonic-icon-wrap" style="background:#C04080);">🏚️</div>
+      <div>
+        <div class="mnemonic-concept" style="color:#C04080;">متلازمة فانكوني</div>
+        <div class="mnemonic-title">Syndrome de Fanconi = "الأنبوب المعطوب"</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🚿</div>
+        <div class="analogy-text">
+          تخيّل <strong>صنبور ماء مكسور</strong>: كل ما يجب أن يُعاد امتصاصه يتسرب للخارج. الكلية تفقد: فوسفور + جلوكوز + أحماض أمينية + بيكربونات.
+        </div>
+      </div>
+      <div class="arabic-label">📌 ما يفقده الأنبوب</div>
+      <div class="analogy-original">PGAB = Pi + Glucose + Amino acids + Bicarbonate = "كل شيء يهرب"</div>
+    </div>
+  </div>
+
+  <!-- Hypo consequences -->
+  <div class="mnemonic-card fade-in">
+    <div class="mnemonic-header" style="background:var(--yellow);">
+      <div class="mnemonic-icon-wrap" style="background:#C08000;">😵</div>
+      <div>
+        <div class="mnemonic-concept" style="color:#808000;">أعراض نقص الفوسفور</div>
+        <div class="mnemonic-title">كيف أتذكر كل الأعراض؟</div>
+      </div>
+    </div>
+    <div class="mnemonic-body">
+      <div class="analogy-section">
+        <div class="analogy-emoji">🔋</div>
+        <div class="analogy-text">
+          تخيّل <strong>هاتفًا ينفد شحنه</strong>: أول ما يتوقف التطبيقات الثقيلة (العضلات) ثم الشاشة (الدماغ) ثم كل شيء يتوقف.
+        </div>
+      </div>
+      <div class="arabic-label">📌 ترميز الأعراض</div>
+      <div class="analogy-original">
+        <strong>CMROBA</strong><br>
+        C = Cerveau (دماغ: تشنج)<br>
+        M = Muscle (ضعف عضلي)<br>
+        R = Respiratoire (تنفس)<br>
+        O = Os (عظام: لين)<br>
+        B = Blood (دم: انحلال)<br>
+        A = Acidose (حماض)
+      </div>
+    </div>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 5: REVIEW DOCUMENT
+====================================================== -->
+
+<section class="section" id="review">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--teal); color:#208080;">📋 الجزء الخامس</div>
+      <h2 class="section-title">وثيقة المراجعة للامتحان</h2>
+      <p class="section-desc">كل ما قد يخرج في الامتحان في مكان واحد</p>
+    </div>
+
+```
+<div class="review-container fade-in">
+  <div class="review-tabs">
+    <button class="review-tab active" onclick="switchTab('tab-basics', this)">📐 الأساسيات</button>
+    <button class="review-tab" onclick="switchTab('tab-hormones', this)">💊 الهرمونات</button>
+    <button class="review-tab" onclick="switchTab('tab-hypo', this)">📉 نقص الفوسفور</button>
+    <button class="review-tab" onclick="switchTab('tab-hyper', this)">📈 زيادة الفوسفور</button>
+    <button class="review-tab" onclick="switchTab('tab-key', this)">🎯 نقاط حاسمة</button>
+  </div>
+
+  <!-- Tab 1: Basics -->
+  <div class="review-panel active" id="tab-basics">
+    <div class="normal-values">
+      <div class="nv-badge">
+        <div class="nv-label">التركيز الطبيعي</div>
+        <div class="nv-val">30–45 mg/L</div>
+      </div>
+      <div class="nv-badge">
+        <div class="nv-label">بالمول</div>
+        <div class="nv-val">0.77–1.45 mmol/L</div>
+      </div>
+      <div class="nv-badge">
+        <div class="nv-label">المجموع في الجسم</div>
+        <div class="nv-val">600–800 g</div>
+      </div>
+      <div class="nv-badge">
+        <div class="nv-label">في البلازما</div>
+        <div class="nv-val">120 mg</div>
+      </div>
+    </div>
+
+    <div class="subsection-title">توزيع الفوسفور في الجسم</div>
+    <table class="review-table">
+      <tr><th>المكان</th><th>النسبة</th><th>الشكل</th></tr>
+      <tr><td>العظام</td><td><span class="key-value">85% (500–600g)</span></td><td>هيدروكسي أباتيت Ca₁₀(PO₄)₆(OH)₂</td></tr>
+      <tr><td>داخل الخلايا</td><td><span class="key-value">14%</span></td><td>فوسفوليبيدات، أحماض نووية، ATP</td></tr>
+      <tr><td>خارج الخلايا</td><td><span class="key-value">&lt;1%</span></td><td>فوسفات غير عضوي (Pi)</td></tr>
+    </table>
+
+    <div class="subsection-title">توزيع الفوسفور في البلازما (120mg)</div>
+    <table class="review-table">
+      <tr><th>الجزء</th><th>النسبة</th><th>الكمية</th></tr>
+      <tr><td>فوسفور عضوي (فوسفوليبيد)</td><td>2/3</td><td>85 mg</td></tr>
+      <tr><td>فوسفور غير عضوي (Pi)</td><td>1/3</td><td>35 mg</td></tr>
+      <tr><td>— مرتبط بالبروتين (غير قابل للترشيح)</td><td>10%</td><td>—</td></tr>
+      <tr><td>— حر مؤيّن (قابل للانتشار)</td><td>90%</td><td>—</td></tr>
+    </table>
+
+    <div class="alert-box alert-info">
+      <span class="alert-icon">ℹ️</span>
+      <div>
+        <strong>ملاحظة مهمة:</strong> الفوسفورميا قد تكون طبيعية رغم وجود عجز كبير في المخزون، لأن السائل خارج الخلوي لا يمثل إلا 1% من المجموع الكلي.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Hormones -->
+  <div class="review-panel" id="tab-hormones">
+    <div class="hormone-grid">
+      <div class="hormone-card" style="background:var(--blush);">
+        <h4 style="color:var(--accent1);">PTH 🦴</h4>
+        <div class="hormone-row"><span>الأمعاء</span><span class="neutral">تأثير غير مباشر</span></div>
+        <div class="hormone-row"><span>الكلية — Ca²⁺</span><span class="up">↑ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>الكلية — Pi</span><span class="down">↓ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>العظام</span><span class="up">↑ إعادة تشكيل</span></div>
+        <div class="hormone-row"><span>النتيجة الكلية</span><span class="up">↑ Ca / ↓ Pi</span></div>
+      </div>
+
+      <div class="hormone-card" style="background:var(--lavender);">
+        <h4 style="color:var(--accent2);">Calcitonine ❄️</h4>
+        <div class="hormone-row"><span>الأمعاء</span><span class="neutral">لا تأثير</span></div>
+        <div class="hormone-row"><span>الكلية — Ca²⁺</span><span class="down">↓ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>الكلية — Pi</span><span class="down">↓ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>العظام</span><span class="down">↓ نشاط هادمات</span></div>
+        <div class="hormone-row"><span>النتيجة الكلية</span><span class="down">↓ Ca / ↓ Pi</span></div>
+      </div>
+
+      <div class="hormone-card" style="background:var(--mint);">
+        <h4 style="color:var(--accent3);">Vit D3 ☀️</h4>
+        <div class="hormone-row"><span>الأمعاء</span><span class="up">↑ امتصاص Ca و Pi</span></div>
+        <div class="hormone-row"><span>الكلية — Ca²⁺</span><span class="up">↑ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>الكلية — Pi</span><span class="up">↑ إعادة امتصاص</span></div>
+        <div class="hormone-row"><span>العظام</span><span class="up">↑ تمعدن</span></div>
+        <div class="hormone-row"><span>النتيجة الكلية</span><span class="up">↑ Ca / ↑ Pi</span></div>
+      </div>
+    </div>
+
+    <div class="subsection-title">مواقع التنظيم الكلوي للفوسفور</div>
+    <table class="review-table">
+      <tr><th>الموقع</th><th>نسبة إعادة الامتصاص</th></tr>
+      <tr><td>الأنبوب القريب الملتوي</td><td><span class="key-value">60%</span></td></tr>
+      <tr><td>الأنبوب القريب المستقيم</td><td><span class="key-value">15%</span></td></tr>
+      <tr><td>أجزاء أبعد من النيفرون</td><td><span class="key-value">10–15%</span></td></tr>
+      <tr><td>الإفراز اليومي</td><td>20–30 mmol/24h (600–900 mg)</td></tr>
+    </table>
+  </div>
+
+  <!-- Tab 3: Hypophosphoremia -->
+  <div class="review-panel" id="tab-hypo">
+    <div class="alert-box alert-warning">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        نقص الفوسفور شائع جداً في الإنعاش (6–80%) ومرتبط بزيادة الوفيات. كثيرًا ما تكون أسبابه من نوع "الانتقال الخلوي" وليس نقصًا حقيقيًا.
+      </div>
+    </div>
+
+    <div class="subsection-title">الأسباب حسب الآلية</div>
+    <table class="review-table">
+      <tr><th>الآلية</th><th>الأسباب</th></tr>
+      <tr>
+        <td><strong>1. انتقال خلوي</strong><br><small>(Pi بولي منخفض &lt;100mg/j)</small></td>
+        <td>قلاء تنفسي حاد، تصحيح حمض كيتوني، أنسولين، سبسيس، متلازمة إعادة التغذية، كحولية</td>
+      </tr>
+      <tr>
+        <td><strong>2. نقص الامتصاص المعوي</strong><br><small>(Pi بولي مرتفع)</small></td>
+        <td>سوء امتصاص، إسهال مزمن، قيء، مضادات حموضة (Al/Mg)، ما بعد جراحة كبرى</td>
+      </tr>
+      <tr>
+        <td><strong>3. زيادة الفقد البولي</strong><br><small>(Pi بولي &gt;100mg/j)</small></td>
+        <td>فرط الدريقات الأولي (Ca مرتفع)، نقص Vit D، متلازمة فانكوني، مدرات بول</td>
+      </tr>
+    </table>
+
+    <div class="subsection-title">الأعراض السريرية (Pi &lt; 0.77 mmol/L)</div>
+    <table class="review-table">
+      <tr><th>الجهاز</th><th>الأعراض</th></tr>
+      <tr><td>🧠 الجهاز العصبي</td><td>تنمل، ارتعاش، تهيج، اعتلال دماغي، تشنجات</td></tr>
+      <tr><td>💪 العضلي</td><td>ضعف عضلي شامل</td></tr>
+      <tr><td>❤️ القلبي</td><td>خلل انقباضي عضلة القلب</td></tr>
+      <tr><td>🫁 التنفسي</td><td>ضعف انقباض الحجاب الحاجز</td></tr>
+      <tr><td>🦴 العظمي</td><td>↑ ارتشاف عظمي، لين عظام</td></tr>
+      <tr><td>🩸 الدموي</td><td>فقر دم انحلالي</td></tr>
+      <tr><td>🫘 الكلوي</td><td>حماض بتراجع الإفراز الحمضي</td></tr>
+    </table>
+  </div>
+
+  <!-- Tab 4: Hyperphosphoremia -->
+  <div class="review-panel" id="tab-hyper">
+    <div class="subsection-title">أسباب ارتفاع الفوسفور</div>
+    <table class="review-table">
+      <tr><th>الآلية</th><th>الأمثلة</th></tr>
+      <tr>
+        <td><strong>1. ↓ القدرة الإفرازية</strong></td>
+        <td>القصور الكلوي المزمن (GFR &lt; 20 ml/min) — السبب الأكثر شيوعًا</td>
+      </tr>
+      <tr>
+        <td><strong>2. ↑ إعادة الامتصاص</strong></td>
+        <td>نقص الدريقات، فرط الدرقية، ضخامة أطراف</td>
+      </tr>
+      <tr>
+        <td><strong>3. ↑ الحمل الخارجي</strong></td>
+        <td>حليب زائد، علاج بـ Vit D، حقن قولونية</td>
+      </tr>
+      <tr>
+        <td><strong>4. ↑ الحمل الداخلي</strong></td>
+        <td>انحلال دم حاد، متلازمة انهيار ورم، رابدوميوليزيس</td>
+      </tr>
+    </table>
+
+    <div class="alert-box alert-danger">
+      <span class="alert-icon">❗</span>
+      <div>
+        <strong>مضاعفات الارتفاع:</strong> تكلسات في الكلية، البنكرياس، الجلد، الأوعية الدموية، المفاصل. في IRC يؤدي لفرط الدريقات الثانوي.
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 5: Key Points -->
+  <div class="review-panel" id="tab-key">
+    <div class="alert-box alert-danger">
+      <span class="alert-icon">🎯</span>
+      <div><strong>أهم نقطة ممكن تخرج:</strong> PTH = ↑Ca ↓Pi | Calcitonine = ↓Ca ↓Pi | VitD = ↑Ca ↑Pi</div>
+    </div>
+
+    <div class="subsection-title">🔑 نقاط لا تنساها</div>
+
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:var(--accent1);">1</div>
+      <div>الكلية هي الموقع الرئيسي لتنظيم الفوسفور (وليس الأمعاء)</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:var(--accent2);">2</div>
+      <div>PTH لا تؤثر مباشرة على الأمعاء — تأثيرها عليها غير مباشر عبر Vit D</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:var(--accent3);">3</div>
+      <div>نقص الفوسفور "بالانتقال الخلوي" أكثر شيوعًا في الإنعاش من النقص الحقيقي</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:var(--accent4);">4</div>
+      <div>متلازمة إعادة التغذية: تظهر في 4 أيام — المخاطر: أنوركسيا، صيام، كحولية</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:#C04080;">5</div>
+      <div>متلازمة فانكوني: خلل عام في الأنبوب القريب — فقدان Pi + Glucose + AA + HCO₃⁻</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:#808000;">6</div>
+      <div>الارتفاع الكلوي في QRC لا يظهر إلا عند GFR &lt; 20 ml/min</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:#208080;">7</div>
+      <div>الأنبوب القريب يُعيد امتصاص 60% في ملتويه + 15% في مستقيمه = 75% الكلي</div>
+    </div>
+    <div class="review-list-item">
+      <div class="rl-icon" style="background:var(--accent1);">8</div>
+      <div>في الصدمة الإنتانية (Choc septique) → علاج نقص الفوسفور يستعيد الحساسية للكاتيكولامينات</div>
+    </div>
+
+    <div class="alert-box alert-success" style="margin-top:1.5rem;">
+      <span class="alert-icon">✅</span>
+      <div>
+        <strong>للاستقصاء:</strong> فوسفور دم + فوسفاتيريا 24h (لتحديد الآلية) + Ca + PTH + Vit D + كرياتينين
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ======================================================
+     SECTION 6: QUIZ
+====================================================== -->
+
+<section class="section" id="quiz">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-tag" style="background:var(--peach); color:#A04020;">❓ اختبر نفسك</div>
+      <h2 class="section-title">اختبار سريع</h2>
+      <p class="section-desc">10 أسئلة بمستوى الامتحان — كم ستحصل؟</p>
+    </div>
+
+```
+<div class="quiz-card fade-in">
+  <div id="quizBody">
+    <div class="quiz-q-num" id="qNum">السؤال 1 من 10</div>
+    <div class="quiz-question" id="qText"></div>
+    <div class="quiz-options" id="qOptions"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <button class="quiz-next-btn" id="qNext" onclick="nextQuestion()">السؤال التالي →</button>
+  </div>
+  <div class="quiz-score" id="quizScore">
+    <div style="font-size:3rem; margin-bottom:0.5rem;" id="scoreEmoji">🎉</div>
+    <div class="quiz-score-num" id="scoreNum">0/10</div>
+    <div style="font-size:1rem; color:var(--text-med); margin:0.5rem 0;" id="scoreMsg"></div>
+    <button class="quiz-next-btn show" onclick="restartQuiz()" style="margin-top:1rem;">🔁 إعادة الاختبار</button>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ========== STICKY NOTE SYSTEM ========== -->
+
+<button class="sticky-btn" onclick="toggleStickyPanel()" title="إضافة ملاحظة">📝</button>
+
+<div class="sticky-panel" id="stickyPanel">
+  <div class="sticky-panel-header">
+    <div class="sticky-panel-title">📝 ملاحظاتي الشخصية</div>
+    <button class="sticky-close-btn" onclick="toggleStickyPanel()">✕</button>
+  </div>
+  <textarea class="sticky-input-area" id="stickyInput" placeholder="أضف ملاحظة أو معلومة زائدة..."></textarea>
+  <div class="sticky-color-pick">
+    <div class="sticky-color-dot selected" style="background:#FFF9C4;" onclick="selectColor('#FFF9C4', this)" data-color="#FFF9C4"></div>
+    <div class="sticky-color-dot" style="background:#F8BBD0;" onclick="selectColor('#F8BBD0', this)" data-color="#F8BBD0"></div>
+    <div class="sticky-color-dot" style="background:#C8E6C9;" onclick="selectColor('#C8E6C9', this)" data-color="#C8E6C9"></div>
+    <div class="sticky-color-dot" style="background:#BBDEFB;" onclick="selectColor('#BBDEFB', this)" data-color="#BBDEFB"></div>
+    <div class="sticky-color-dot" style="background:#E1BEE7;" onclick="selectColor('#E1BEE7', this)" data-color="#E1BEE7"></div>
+    <div class="sticky-color-dot" style="background:#FFE0B2;" onclick="selectColor('#FFE0B2', this)" data-color="#FFE0B2"></div>
+  </div>
+  <div style="font-size:0.75rem; color:var(--text-med); margin-bottom:0.4rem;">القسم الحالي: <span id="currentSectionLabel">الرئيسية</span></div>
+  <button class="sticky-add-btn" onclick="addSticky()">+ إضافة ملاحظة</button>
+  <div class="sticky-notes-list" id="stickyNotesList"></div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+
+<footer style="background:var(--text-dark); color:white; padding:2rem; text-align:center; position:relative; z-index:1; font-size:0.85rem; opacity:0.85;">
+  📚 درس الفيزيوباثولوجي — الديسفوسفوريميا · Pr. Ag. S. AIT-AOUDIA · 3ème Année Médecine
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+
+<script>
+// ===== BACKGROUND ANIMATION =====
+const symbols = ['P', '⚛', '🦴', 'Pi', 'Ca²⁺', 'PTH', 'ATP', 'Na⁺', 'PO₄³⁻', 'OH⁻', '∑', 'Mg²⁺'];
+const bgCanvas = document.getElementById('bgCanvas');
+
+function createFloatingSymbol() {
+  const el = document.createElement('div');
+  el.className = 'float-symbol';
+  el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDuration = (12 + Math.random() * 20) + 's';
+  el.style.animationDelay = (Math.random() * 8) + 's';
+  el.style.fontSize = (1 + Math.random() * 2) + 'rem';
+  bgCanvas.appendChild(el);
+  setTimeout(() => el.remove(), 35000);
+}
+
+setInterval(createFloatingSymbol, 800);
+for(let i = 0; i < 15; i++) setTimeout(createFloatingSymbol, i * 200);
+
+// ===== TIMER =====
+let timerSeconds = 30 * 60;
+let timerRunning = false;
+let timerInterval = null;
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('timer-state').textContent = timerRunning ? '⏸' : '▶';
+  if(timerRunning) {
+    timerInterval = setInterval(() => {
+      if(timerSeconds > 0) {
+        timerSeconds--;
+        const m = Math.floor(timerSeconds / 60);
+        const s = timerSeconds % 60;
+        document.getElementById('timer-display').textContent = 
+          String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-state').textContent = '✅';
+        document.getElementById('timer-display').textContent = 'انتهى!';
+      }
+    }, 1000);
+  } else {
+    clearInterval(timerInterval);
+  }
+}
+
+// ===== NAV SCROLL =====
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+}
+
+// ===== FADE IN OBSERVER =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+      // stagger children
+      const children = e.target.querySelectorAll('.fade-in');
+      children.forEach((child, i) => {
+        setTimeout(() => child.classList.add('visible'), i * 100);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// ===== REVIEW TABS =====
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.review-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.review-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===== FLASHCARDS =====
+const allCards = [
+  {
+    category: 'تشريح', emoji: '🦴',
+    q: 'ما هي نسبة الفوسفور الموجودة في العظام؟',
+    a: '85% من المجموع الكلي (500–600g)',
+    detail: 'تحت شكل هيدروكسي أباتيت Ca₁₀(PO₄)₆(OH)₂',
+    ar: 'العظام = 85%، الخلايا = 14%، خارج الخلايا = أقل من 1%'
+  },
+  {
+    category: 'تشريح', emoji: '🔬',
+    q: 'ما هو التركيز الطبيعي للفوسفور في البلازما؟',
+    a: '30–45 mg/L أو 0.77–1.45 mmol/L صيامًا',
+    detail: 'القيمة الإجمالية في البلازما: 120mg (2/3 عضوي + 1/3 غير عضوي)',
+    ar: 'أقل من 0.77 = نقص · أكثر من 1.45 = ارتفاع'
+  },
+  {
+    category: 'هرمون', emoji: '💪',
+    q: 'ما هو تأثير PTH على الكالسيوم والفوسفور الكلويين؟',
+    a: '↑ إعادة امتصاص Ca²⁺ + ↓ إعادة امتصاص Pi',
+    detail: 'الكلية هي الموقع الرئيسي — PTH لا تؤثر مباشرة على الأمعاء',
+    ar: 'PTH = ترفع الكالسيوم وتُخفض الفوسفور في الدم'
+  },
+  {
+    category: 'هرمون', emoji: '❄️',
+    q: 'ما هو تأثير الكالسيتونين ومصدرها؟',
+    a: '↓ Ca + ↓ Pi — مصدرها خلايا C الغدة الدرقية',
+    detail: 'تُفرز عند ارتفاع الكالسيوم — تُخفض نشاط هادمات العظم',
+    ar: 'الكالسيتونين = تُبرّد وتُخفض كليهما — هرمون مُضاد لـ PTH'
+  },
+  {
+    category: 'هرمون', emoji: '☀️',
+    q: 'ما هو تأثير الكالسيتريول (Vit D) على الفوسفور؟',
+    a: '↑ الامتصاص المعوي لـ Ca و Pi + ↑ تمعدن العظم',
+    detail: 'يعمل على الكلية أيضًا: ↑ إعادة امتصاص Pi',
+    ar: 'فيتامين D = يرفع الكالسيوم والفوسفور معًا = سماد العظام'
+  },
+  {
+    category: 'هرمون', emoji: '⚖️',
+    q: 'كيف تؤثر هرمونات الاستقراء الثلاثة مقارنةً؟',
+    a: 'PTH: ↑Ca/↓Pi | Calcitonine: ↓Ca/↓Pi | VitD: ↑Ca/↑Pi',
+    detail: 'هذا الجدول مهم جداً في الامتحان',
+    ar: 'احفظ: PTH عكسي · كالسيتونين منخفض · Vit D مرتفع'
+  },
+  {
+    category: 'نقص', emoji: '🔄',
+    q: 'ما هي الآلية الأكثر شيوعًا لنقص الفوسفور في الإنعاش؟',
+    a: 'الانتقال الخلوي — وليس النقص الحقيقي',
+    detail: 'يحدث عند: قلاء تنفسي، إنسولين، متلازمة إعادة التغذية، سبسيس',
+    ar: 'الفوسفور ينتقل من الدم إلى داخل الخلايا = الدم يُظهر نقصًا مزيفًا'
+  },
+  {
+    category: 'نقص', emoji: '🍽️',
+    q: 'متى تظهر متلازمة إعادة التغذية؟ وما خطرها الرئيسي؟',
+    a: 'خلال 4 أيام من استئناف التغذية بعد صيام',
+    detail: 'تشمل: نقص Pi + K + Mg + جلوكوز. تسبب غيبوبة، تشنجات، وفاة',
+    ar: 'الأنسولين يرتفع → يسحب الفوسفور للخلايا → انهيار مفاجئ'
+  },
+  {
+    category: 'نقص', emoji: '🚿',
+    q: 'ما هي متلازمة فانكوني؟ وما الذي تفقده الكلية فيها؟',
+    a: 'خلل في وظيفة الأنبوب القريب → فقدان Pi + Glucose + AA + HCO₃⁻',
+    detail: 'تسبب حماضًا أنبوبيًا قريبًا مع نقص فوسفور كلوي',
+    ar: 'فانكوني = الأنبوب المكسور — يُضيّع كل ما يجب الاحتفاظ به'
+  },
+  {
+    category: 'نقص', emoji: '😵',
+    q: 'ما هي الأعراض القلبية والتنفسية لنقص الفوسفور؟',
+    a: 'قلبي: خلل انقباضي — تنفسي: ضعف انقباض الحجاب الحاجز',
+    detail: 'قد يؤدي للفطام الصعب من التنفس الصناعي في الإنعاش',
+    ar: 'نقص الفوسفور → ضعف العضلات → قلب ورئة لا تعمل جيداً'
+  },
+  {
+    category: 'ارتفاع', emoji: '🫘',
+    q: 'عند أي مستوى من GFR يبدأ ظهور الفوسفور المرتفع في QRC؟',
+    a: 'عند GFR أقل من 20 ml/min',
+    detail: 'الاحتباس يبدأ مبكرًا لكن الارتفاع الظاهر يكون في المراحل المتأخرة فقط',
+    ar: 'الكلية تبدأ تتعب → لا تستطيع طرد الفوسفور → يتراكم في الدم'
+  },
+  {
+    category: 'ارتفاع', emoji: '💊',
+    q: 'ما هو الوضع الذي يُسبب ارتفاع الفوسفور بزيادة الامتصاص الأنبوبي؟',
+    a: 'نقص الدريقات (Hypoparathyroïdie)',
+    detail: 'لأن PTH طبيعيًا تمنع الامتصاص — عند غيابها يُعاد امتصاص Pi',
+    ar: 'PTH تُخرج الفوسفور → إذا نقصت → الفوسفور يبقى في الدم'
+  },
+  {
+    category: 'تشريح', emoji: '📍',
+    q: 'ما هو الموقع الرئيسي لإعادة امتصاص الفوسفور في الكلية؟',
+    a: 'الأنبوب القريب (Tubule proximal) — 75% من المجموع',
+    detail: '60% في الملتوي + 15% في المستقيم',
+    ar: 'معظم الفوسفور يُعاد امتصاصه في الجزء الأول من الأنبوب الكلوي'
+  },
+  {
+    category: 'نقص', emoji: '🧨',
+    q: 'ما هي أعراض القلاء التنفسي الحاد على الفوسفور؟',
+    a: 'ينخفض الفوسفور بسرعة وعمق (>40%) بسبب تسريع التحلل السكري',
+    detail: 'CO2 داخل الخلية يقل → تزيد نشاط الفوسفوفروكتوكيناز → Pi ينتقل للخلية',
+    ar: 'القلاء = صرخة خلوية → الخلايا تسحب الفوسفور من الدم بسرعة'
+  }
+];
+
+let currentCards = [...allCards];
+let currentIndex = 0;
+let isFlipped = false;
+let hardCards = new Set();
+
+function renderCard() {
+  const card = currentCards[currentIndex];
+  if(!card) return;
+  document.getElementById('fcCard').classList.remove('flipped');
+  isFlipped = false;
+  document.getElementById('fcFront').innerHTML = `
+    <div class="fc-emoji">${card.emoji}</div>
+    <div class="fc-category">${card.category}</div>
+    <div class="fc-question">${card.q}</div>
+    <div class="fc-hint">👆 انقر للإجابة</div>
+  `;
+  document.getElementById('fcBack').innerHTML = `
+    <div class="fc-answer-main">✅ ${card.a}</div>
+    <div class="fc-answer-detail">${card.detail}</div>
+    ${card.ar ? `<div class="fc-arabic-tip">🇩🇿 ${card.ar}</div>` : ''}
+  `;
+  document.getElementById('fcCounter').textContent = `${currentIndex + 1} / ${currentCards.length}`;
+  document.getElementById('fcProgress').textContent = `البطاقة ${currentIndex + 1} من ${currentCards.length}`;
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('fcCard').classList.toggle('flipped', isFlipped);
+}
+
+function nextCard() {
+  currentIndex = (currentIndex + 1) % currentCards.length;
+  renderCard();
+}
+
+function prevCard() {
+  currentIndex = (currentIndex - 1 + currentCards.length) % currentCards.length;
+  renderCard();
+}
+
+function rateCard(rating) {
+  const card = currentCards[currentIndex];
+  if(rating === 'hard') {
+    hardCards.add(card.q);
+    const btn = document.querySelector('.fc-filter-btn[onclick*="hard"]');
+    if(btn) btn.textContent = `🔥 صعبة (${hardCards.size})`;
+  } else {
+    hardCards.delete(card.q);
+  }
+  nextCard();
+}
+
+function filterCards(filter, btn) {
+  document.querySelectorAll('.fc-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if(filter === 'all') currentCards = [...allCards];
+  else if(filter === 'hard') currentCards = allCards.filter(c => hardCards.has(c.q));
+  else currentCards = allCards.filter(c => c.category === filter);
+  if(currentCards.length === 0) currentCards = [...allCards];
+  currentIndex = 0;
+  renderCard();
+}
+
+renderCard();
+
+// ===== QUIZ =====
+const questions = [
+  { q: 'ما هو التركيز الطبيعي للفوسفور في البلازما؟', opts: ['10–20 mg/L', '30–45 mg/L', '50–70 mg/L', '1–5 mg/L'], correct: 1, exp: 'القيمة الطبيعية: 30–45 mg/L أو 0.77–1.45 mmol/L صيامًا' },
+  { q: 'أي هرمون يرفع الكالسيوم ويُخفض الفوسفور في الكلية؟', opts: ['الكالسيتونين', 'فيتامين D', 'PTH', 'الإنسولين'], correct: 2, exp: 'PTH تزيد إعادة امتصاص Ca²⁺ وتُقلل إعادة امتصاص Pi في الكلية' },
+  { q: 'ما هي نسبة الفوسفور الموجودة في العظام؟', opts: ['50%', '75%', '85%', '95%'], correct: 2, exp: 'العظام تحتوي على 85% من الفوسفور (500–600g) في شكل هيدروكسي أباتيت' },
+  { q: 'ما هي الآلية الأكثر شيوعًا لنقص الفوسفور في غرف الإنعاش؟', opts: ['نقص التغذية', 'الانتقال الخلوي', 'الفقد البولي', 'زيادة الإفراز العرقي'], correct: 1, exp: 'نقص الفوسفور "بالانتقال الخلوي" هو الأكثر شيوعًا، وليس النقص الحقيقي' },
+  { q: 'ما هي أعراض متلازمة فانكوني؟', opts: ['فقط ارتفاع فوسفور', 'فقدان Pi + Glucose + Acides Aminés + HCO₃⁻', 'فقط نقص كالسيوم', 'ارتفاع فيتامين D'], correct: 1, exp: 'فانكوني = خلل الأنبوب القريب → فقدان: Pi + Glucose + AA + HCO₃⁻' },
+  { q: 'متى تظهر متلازمة إعادة التغذية بعد استئناف الأكل؟', opts: ['24 ساعة', '2 أيام', '4 أيام', '2 أسابيع'], correct: 2, exp: 'تظهر في الغالب خلال 4 أيام من استئناف التغذية' },
+  { q: 'كيف يؤثر الكالسيتريول (Vit D) على الفوسفور؟', opts: ['يُخفضه', 'لا تأثير', 'يرفعه في الأمعاء والكلية', 'يرفعه في الكلية فقط'], correct: 2, exp: 'الكالسيتريول يرفع امتصاص Ca و Pi في الأمعاء ويُعزز إعادة امتصاصهما في الكلية' },
+  { q: 'عند أي GFR يُصبح ارتفاع الفوسفور واضحًا في القصور الكلوي المزمن؟', opts: ['< 60 ml/min', '< 40 ml/min', '< 20 ml/min', '< 10 ml/min'], correct: 2, exp: 'الارتفاع الواضح يظهر عند GFR < 20 ml/min' },
+  { q: 'ما هو التأثير الرئيسي لنقص الفوسفور على الجهاز التنفسي؟', opts: ['التهاب رئوي', 'ضعف انقباض الحجاب الحاجز', 'انسداد الشعب', 'انتفاخ رئوي'], correct: 1, exp: 'يُسبب ضعفًا في انقباض الحجاب الحاجز مما يجعل الفطام من التنفس الصناعي صعبًا' },
+  { q: 'ما هو الموقع الرئيسي لتنظيم الفوسفور في الجسم؟', opts: ['الأمعاء', 'الكبد', 'الكلية', 'العظام'], correct: 2, exp: 'الكلية هي الموقع الرئيسي لتنظيم تركيز Pi في البلازما' }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let answered = false;
+
+function renderQuestion() {
+  const q = questions[quizIndex];
+  document.getElementById('qNum').textContent = `السؤال ${quizIndex + 1} من ${questions.length}`;
+  document.getElementById('qText').textContent = q.q;
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = q.opts.map((o, i) => `<button class="quiz-option" onclick="answerQ(${i})">${o}</button>`).join('');
+  document.getElementById('qFeedback').className = 'quiz-feedback';
+  document.getElementById('qNext').className = 'quiz-next-btn';
+  answered = false;
+}
+
+function answerQ(idx) {
+  if(answered) return;
+  answered = true;
+  const q = questions[quizIndex];
+  const opts = document.querySelectorAll('.quiz-option');
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  if(idx === q.correct) {
+    opts[idx].classList.add('correct');
+    quizScore++;
+    showFeedback(true, '✅ إجابة صحيحة! ' + q.exp);
+  } else {
+    opts[idx].classList.add('wrong');
+    opts[q.correct].classList.add('correct');
+    showFeedback(false, '❌ الإجابة الصحيحة: ' + q.opts[q.correct] + '. ' + q.exp);
+  }
+  document.getElementById('qNext').className = 'quiz-next-btn show';
+}
+
+function showFeedback(success, msg) {
+  const fb = document.getElementById('qFeedback');
+  fb.textContent = msg;
+  fb.className = 'quiz-feedback show ' + (success ? 'success' : 'fail');
+}
+
+function nextQuestion() {
+  quizIndex++;
+  if(quizIndex >= questions.length) {
+    showScore();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showScore() {
+  document.getElementById('quizBody').style.display = 'none';
+  const scoreDiv = document.getElementById('quizScore');
+  scoreDiv.className = 'quiz-score show';
+  document.getElementById('scoreNum').textContent = quizScore + '/' + questions.length;
+  let emoji = '😅', msg = 'راجع الدرس مرة أخرى';
+  if(quizScore >= 9) { emoji = '🏆'; msg = 'ممتاز! أنت مستعد للامتحان'; }
+  else if(quizScore >= 7) { emoji = '🎉'; msg = 'جيد جداً! بعض المراجعة وستتألق'; }
+  else if(quizScore >= 5) { emoji = '📚'; msg = 'جيد، ركز على الهرمونات والآليات'; }
+  document.getElementById('scoreEmoji').textContent = emoji;
+  document.getElementById('scoreMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  quizIndex = 0; quizScore = 0; answered = false;
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizScore').className = 'quiz-score';
+  renderQuestion();
+}
+
+renderQuestion();
+
+// ===== STICKY NOTES =====
+let selectedColor = '#FFF9C4';
+let stickyNotes = JSON.parse(localStorage.getItem('dysphosNotes') || '[]');
+let pageStickies = [];
+
+function toggleStickyPanel() {
+  document.getElementById('stickyPanel').classList.toggle('open');
+}
+
+function selectColor(color, el) {
+  selectedColor = color;
+  document.querySelectorAll('.sticky-color-dot').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getCurrentSection() {
+  const sections = ['structure','mindmap','flashcards','mnemonic','review','quiz'];
+  const names = ['هيكل الدرس','الخريطة الذهنية','فلاش كارد','الترميز','المراجعة','الاختبار'];
+  let current = 'الرئيسية';
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if(el) {
+      const rect = el.getBoundingClientRect();
+      if(rect.top <= 200) current = names[i];
+    }
+  });
+  return current;
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('currentSectionLabel').textContent = getCurrentSection();
+});
+
+function addSticky() {
+  const text = document.getElementById('stickyInput').value.trim();
+  if(!text) return;
+  const note = { text, color: selectedColor, section: getCurrentSection(), id: Date.now() };
+  stickyNotes.push(note);
+  saveNotes();
+  renderNotesList();
+  createPageSticky(note);
+  document.getElementById('stickyInput').value = '';
+}
+
+function createPageSticky(note) {
+  const el = document.createElement('div');
+  el.className = 'page-sticky';
+  el.id = 'ps-' + note.id;
+  el.style.background = note.color;
+  el.style.top = (80 + Math.random() * 200) + 'px';
+  el.style.right = (10 + Math.random() * 200) + 'px';
+  el.innerHTML = `
+    <button class="page-sticky-del" onclick="delSticky(${note.id})">✕</button>
+    <div style="font-size:0.7rem; font-weight:700; opacity:0.5; margin-bottom:0.2rem;">${note.section}</div>
+    ${note.text}
+  `;
+  makeDraggable(el);
+  document.body.appendChild(el);
+}
+
+function makeDraggable(el) {
+  let isDragging = false, startX, startY, initLeft, initTop;
+  el.addEventListener('mousedown', e => {
+    isDragging = true;
+    startX = e.clientX; startY = e.clientY;
+    initLeft = parseInt(el.style.right) || 0;
+    initTop = parseInt(el.style.top) || 0;
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', e => {
+    if(!isDragging) return;
+    el.style.top = (initTop + e.clientY - startY) + 'px';
+    el.style.right = (initLeft - (e.clientX - startX)) + 'px';
+  });
+  document.addEventListener('mouseup', () => isDragging = false);
+  el.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    startX = t.clientX; startY = t.clientY;
+    initLeft = parseInt(el.style.right) || 0;
+    initTop = parseInt(el.style.top) || 0;
+  }, {passive:true});
+  el.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    el.style.top = (initTop + t.clientY - startY) + 'px';
+    el.style.right = (initLeft - (t.clientX - startX)) + 'px';
+  }, {passive:true});
+}
+
+function delSticky(id) {
+  stickyNotes = stickyNotes.filter(n => n.id !== id);
+  saveNotes();
+  renderNotesList();
+  const el = document.getElementById('ps-' + id);
+  if(el) el.remove();
+}
+
+function renderNotesList() {
+  const list = document.getElementById('stickyNotesList');
+  if(stickyNotes.length === 0) {
+    list.innerHTML = '<div style="color:var(--text-med); font-size:0.8rem; text-align:center; padding:0.5rem;">لا توجد ملاحظات بعد</div>';
+    return;
+  }
+  list.innerHTML = stickyNotes.map(n => `
+    <div class="sticky-note" style="background:${n.color};">
+      <button class="sticky-note-del" onclick="delSticky(${n.id})">✕</button>
+      <div class="sticky-note-section">${n.section}</div>
+      ${n.text}
+    </div>
+  `).join('');
+}
+
+function saveNotes() {
+  try { localStorage.setItem('dysphosNotes', JSON.stringify(stickyNotes)); } catch(e) {}
+}
+
+// Load saved notes
+stickyNotes.forEach(note => createPageSticky(note));
+renderNotesList();
+</script>
+
+</body>
+</html>
